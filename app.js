@@ -6,22 +6,14 @@ function switchButton() {
     const icon = document.getElementById("icon");
     const lines = icon.querySelectorAll(".line");
 
-    // Imposto le transizioni (solo la prima volta)
-    if (icon.style.transition === "") {
-        for (const line of lines) {
-            line.style.transition = "fill 0.3s ease";
-        }
-        icon.style.transition = "transform 0.3s ease";;
-    }
-    // Hover: cambia colore senza clic
+     // Hover: cambia colore senza clic
     btn.onmouseenter = function () {
         if (!active) {
             for (let line of lines) {
-                line.setAttribute("fill", "orange");
+                line.setAttribute("fill", "green");
             }
         }
     };
-
     btn.onmouseleave = function () {
         if (!active) {
             for (let line of lines) {
@@ -29,6 +21,15 @@ function switchButton() {
             }
         }
     };
+
+    // Imposto le transizioni (solo la prima volta)
+    if (icon.style.transition === "") {
+        for (const line of lines) {
+            line.style.transition = "fill 0.3s ease";
+        }
+        icon.style.transition = "transform 0.3s ease";;
+    }
+   
     // Toggle click
     active = !active;
     if (active) {
