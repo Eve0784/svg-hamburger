@@ -1,7 +1,7 @@
 
 let active = false;
 
-function switchButton() {
+function rotate() {
     const btn = document.getElementById("btn-hamb");
     const icon = document.getElementById("icon");
     const lines = icon.querySelectorAll(".line");
